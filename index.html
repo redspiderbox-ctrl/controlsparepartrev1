@@ -318,6 +318,26 @@
       background-color: #e67e22;
       color: white;
     }
+    .status-processing {
+      background-color: #3498db;
+      color: white;
+    }
+    .status-shipped {
+      background-color: #9b59b6;
+      color: white;
+    }
+    .status-delivered {
+      background-color: #27ae60;
+      color: white;
+    }
+    .status-returned-pengiriman {
+      background-color: #e67e22;
+      color: white;
+    }
+    .status-closed {
+      background-color: #2c3e50;
+      color: white;
+    }
     .filter-value {
       margin-left: 10px;
       padding: 4px;
@@ -359,6 +379,8 @@
       cursor: pointer;
       font-size: 12px;
       transition: background 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
     }
     .btn:hover {
       background: #a30000;
@@ -387,10 +409,17 @@
     .btn-warning:hover {
       background: #e67e22;
     }
+    .btn-link {
+      background: #8e44ad;
+    }
+    .btn-link:hover {
+      background: #732d91;
+    }
     .file-actions {
       display: flex;
       gap: 8px;
       margin-top: 10px;
+      flex-wrap: wrap;
     }
     .loading-overlay {
       position: fixed;
@@ -745,6 +774,96 @@
     .nama-clickable:hover {
       background-color: #e6f0ff;
     }
+    /* Style untuk filter periode */
+    .date-filter-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .date-filter-group input[type="date"] {
+      padding: 6px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 12px;
+      background: white;
+    }
+    .date-filter-group input[type="date"]:focus {
+      outline: none;
+      border-color: #c60000;
+      box-shadow: 0 0 5px rgba(198, 0, 0, 0.3);
+    }
+    .date-filter-group span {
+      color: #666;
+      font-size: 12px;
+    }
+    .btn-apply-date {
+      background: #27ae60;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: background 0.3s ease;
+    }
+    .btn-apply-date:hover {
+      background: #219653;
+    }
+    .btn-clear-date {
+      background: #95a5a6;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: background 0.3s ease;
+    }
+    .btn-clear-date:hover {
+      background: #7f8c8d;
+    }
+    .filter-date-range {
+      border-left: 3px solid #27ae60;
+      background: #f0faf4;
+    }
+    /* Style untuk link button */
+    .btn-external {
+      background: #8e44ad;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-external:hover {
+      background: #732d91;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(142, 68, 173, 0.4);
+    }
+    .btn-external i {
+      font-size: 16px;
+    }
+    .btn-external-secondary {
+      background: #2c3e50;
+    }
+    .btn-external-secondary:hover {
+      background: #1a252f;
+      box-shadow: 0 4px 12px rgba(44, 62, 80, 0.4);
+    }
+    .external-links-container {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
   </style>
 </head>
 <body>
@@ -1082,7 +1201,7 @@
       </div>
     </div>
 
-    <!-- RESERVASI -->
+    <!-- RESERVASI - MODIFIED dengan Filter Periode Tanggal -->
     <div id="reservasi" class="card" style="display:none;">
       <h2><i class="fas fa-calendar-check"></i> Reservasi Komponen</h2>
       
@@ -1108,7 +1227,7 @@
         </button>
       </div>
       
-      <!-- Filter Section -->
+      <!-- Filter Section - MODIFIED dengan periode tanggal -->
       <div class="filter-section">
         <h4><i class="fas fa-filter"></i> Filter Data</h4>
         <div class="filter-row">
@@ -1132,8 +1251,25 @@
             <label for="filterSerial"><i class="fas fa-barcode"></i> Serial Number:</label>
             <input type="text" id="filterSerial" placeholder="Masukkan Serial Number" onkeyup="applyReservasiFilter()" />
           </div>
+        </div>
+        <!-- Filter Periode Tanggal - BARU -->
+        <div class="filter-row" style="margin-top: 8px; border-top: 1px solid #eee; padding-top: 8px;">
+          <div class="filter-group date-filter-group filter-date-range">
+            <label><i class="fas fa-calendar-alt"></i> Periode Tanggal:</label>
+            <input type="date" id="filterDateStart" />
+            <span>s/d</span>
+            <input type="date" id="filterDateEnd" />
+            <button class="btn-apply-date" onclick="applyReservasiFilter()">
+              <i class="fas fa-check"></i> Terapkan
+            </button>
+            <button class="btn-clear-date" onclick="clearDateFilter()">
+              <i class="fas fa-times"></i> Hapus
+            </button>
+          </div>
+        </div>
+        <div class="filter-row" style="margin-top: 5px;">
           <button class="clear-filters" onclick="clearReservasiFilters()">
-            <i class="fas fa-times"></i> Hapus Filter
+            <i class="fas fa-times"></i> Hapus Semua Filter
           </button>
         </div>
       </div>
@@ -1399,9 +1535,22 @@
       </div>
     </div>
 
-    <!-- PENGATURAN -->
+    <!-- PENGATURAN - MODIFIED dengan Link Eksternal -->
     <div id="settings" class="card" style="display:none;">
       <h2><i class="fas fa-cog"></i> Pengaturan</h2>
+      
+      <div class="settings-section">
+        <h3><i class="fas fa-external-link-alt"></i> Link Sistem</h3>
+        <p>Akses cepat ke sistem lain yang terintegrasi:</p>
+        <div class="external-links-container">
+          <a href="https://aszq.my.id/s/login.php" target="_blank" class="btn-external">
+            <i class="fas fa-rocket"></i> ASZQ System
+          </a>
+          <a href="https://apps.polytron.local/live/loginpage.php" target="_blank" class="btn-external btn-external-secondary">
+            <i class="fas fa-desktop"></i> Polytron Apps
+          </a>
+        </div>
+      </div>
       
       <div class="settings-section">
         <h3><i class="fas fa-image"></i> Upload Logo</h3>
@@ -2688,7 +2837,7 @@
       renderTable();
     }
 
-    // ---- RESERVASI ----
+    // ---- RESERVASI - MODIFIED dengan Filter Periode Tanggal ----
     let reservasiData = [];
     let reservasiIndexMap = [];
     let filteredReservasi = [];
@@ -2766,6 +2915,49 @@
         opt.textContent = s;
         select.appendChild(opt);
       });
+    }
+
+    // Fungsi untuk mengubah string tanggal menjadi Date object
+    function parseDateString(dateStr) {
+      if (!dateStr) return null;
+      
+      // Coba parse berbagai format
+      let date = new Date(dateStr);
+      if (!isNaN(date.getTime())) return date;
+      
+      // Coba format DD/MM/YYYY
+      const parts = dateStr.split('/');
+      if (parts.length === 3) {
+        const d = parseInt(parts[0]);
+        const m = parseInt(parts[1]) - 1;
+        const y = parseInt(parts[2]);
+        if (!isNaN(d) && !isNaN(m) && !isNaN(y)) {
+          date = new Date(y, m, d);
+          if (!isNaN(date.getTime())) return date;
+        }
+      }
+      
+      // Coba format YYYY-MM-DD
+      const parts2 = dateStr.split('-');
+      if (parts2.length === 3) {
+        const y = parseInt(parts2[0]);
+        const m = parseInt(parts2[1]) - 1;
+        const d = parseInt(parts2[2]);
+        if (!isNaN(y) && !isNaN(m) && !isNaN(d)) {
+          date = new Date(y, m, d);
+          if (!isNaN(date.getTime())) return date;
+        }
+      }
+      
+      return null;
+    }
+
+    // Fungsi untuk clear filter tanggal
+    function clearDateFilter() {
+      document.getElementById('filterDateStart').value = '';
+      document.getElementById('filterDateEnd').value = '';
+      applyReservasiFilter();
+      showNotification('Filter tanggal dihapus!');
     }
 
     function renderReservasiTable() {
@@ -2873,9 +3065,14 @@
       const filterTeknisi = document.getElementById("filterTeknisi").value;
       const filterStatusPengiriman = document.getElementById("filterStatusPengirimanReservasi").value;
       const filterSerial = document.getElementById("filterSerial").value.toLowerCase().trim();
+      
+      // Ambil filter tanggal
+      const dateStart = document.getElementById("filterDateStart").value;
+      const dateEnd = document.getElementById("filterDateEnd").value;
 
       filteredReservasi = reservasiData;
 
+      // Filter Teknisi
       if (filterTeknisi !== "all") {
         filteredReservasi = filteredReservasi.filter(r => {
           const teknisi = r[reservasiIndexMap[8]] || "";
@@ -2883,6 +3080,7 @@
         });
       }
 
+      // Filter Status Pengiriman
       if (filterStatusPengiriman !== "all") {
         filteredReservasi = filteredReservasi.filter(r => {
           const status = (r[reservasiIndexMap[11]] || "").toUpperCase();
@@ -2890,6 +3088,7 @@
         });
       }
 
+      // Filter Serial Number
       if (filterSerial) {
         filteredReservasi = filteredReservasi.filter(r => {
           const serial = r[reservasiIndexMap[6]] || "";
@@ -2897,6 +3096,38 @@
         });
       }
 
+      // Filter Periode Tanggal - BARU
+      if (dateStart || dateEnd) {
+        filteredReservasi = filteredReservasi.filter(r => {
+          const dateStr = r[reservasiIndexMap[10]] || "";
+          if (!dateStr) return false;
+          
+          const dateObj = parseDateString(dateStr);
+          if (!dateObj) return false;
+          
+          // Reset waktu ke 00:00:00 untuk perbandingan
+          const compareDate = new Date(dateObj);
+          compareDate.setHours(0, 0, 0, 0);
+          
+          let isValid = true;
+          
+          if (dateStart) {
+            const startDate = new Date(dateStart);
+            startDate.setHours(0, 0, 0, 0);
+            if (compareDate < startDate) isValid = false;
+          }
+          
+          if (dateEnd && isValid) {
+            const endDate = new Date(dateEnd);
+            endDate.setHours(23, 59, 59, 999);
+            if (compareDate > endDate) isValid = false;
+          }
+          
+          return isValid;
+        });
+      }
+
+      // Filter Pencarian
       if (searchVal) {
         filteredReservasi = filteredReservasi.filter(r => {
           return (
@@ -2915,12 +3146,14 @@
       document.getElementById("filterTeknisi").value = "all";
       document.getElementById("filterStatusPengirimanReservasi").value = "all";
       document.getElementById("filterSerial").value = "";
+      document.getElementById("filterDateStart").value = "";
+      document.getElementById("filterDateEnd").value = "";
       
       filteredReservasi = reservasiData;
       currentReservasiPage = 1;
       renderReservasiTable();
       
-      showNotification("Filter berhasil dihapus!");
+      showNotification("Semua filter berhasil dihapus!");
     }
 
     function prevReservasiPage() {
